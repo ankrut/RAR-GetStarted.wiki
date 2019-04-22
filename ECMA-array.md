@@ -56,7 +56,7 @@ Add the new entry `value` at the end of the array.
 **NOTE**: this function alters the object.
 
 ## sort(callback, *dim*)
-Sorts the array according to the return value of `callback`, a mapping function `(elm) => {...}`. `dim` is an optional parameter and tells along which dimension the array should be sorted if `lib.ecma.array` is a multi-dimensional array then.
+Sorts the array according to the return value of `callback`, a mapping function `(obj, id, array) => {...}`. `dim` is an optional parameter and tells along which dimension the array should be sorted if `lib.ecma.array` is a multi-dimensional array then.
 
 **return**: `lib.ecma.array`
 
@@ -70,7 +70,7 @@ This function reverses simply the order of elements stored in the array.
 **NOTE**: this function alters the object.
 
 ## indexOf(callback | element)
-Returns the id of the first match of `element`. In case of a callback function, i.e. `function_handle`, of the type `(obj) => {...}` which returns a booloan (`true` or `false`) then `indexOf` returns the id of the first match. It is a match when the given callback function returns `true`.
+Returns the id of the first match of `element`. In case of a callback function, i.e. `function_handle`, of the type `(obj, id, array) => {...}` which returns a booloan (`true` or `false`) then `indexOf` returns the id of the first match. It is a match when the given callback function returns `true`.
 
 **return**: `double`
 
@@ -87,10 +87,10 @@ arr.find('foobar')
 ```
 
 ## find(callback)
-Returns the first match of `element` for callback function of the type `(obj) => {...}` which returns a booloan (`true` or `false`). It is a match when the given callback function returns `true`.
+Returns the first match of `element` for callback function of the type `(obj, id, array) => {...}` which returns a booloan (`true` or `false`). It is a match when the given callback function returns `true`.
 
 ## min(callback)
-Returns the element for which `callback`, a mapping function `(elm) => {...}`, returns the minimal value.
+Returns the element for which `callback`, a mapping function `(obj, id, array) => {...}`, returns the minimal value.
 
 ### example
 ``` matlab
@@ -101,12 +101,12 @@ arr.min(@numel) // return element with the least characters.
 ```
 
 ## every(callback)
-Checks every element with the `callback` function of the type `(obj) => logical`. Returns `true` if **all** elements pass the check. Otherwise `false` is returned.
+Checks every element with the `callback` function of the type `(obj, id, array) => logical`. Returns `true` if **all** elements pass the check. Otherwise `false` is returned.
 
 **return**: `logical`
 
 ## some(callback)
-Checks every element with the `callback` function of the type `(obj) => logical`. Returns `true` if **at least one** element passes the check. Otherwise `false` is returned if no element passes the check.
+Checks every element with the `callback` function of the type `(obj, id, array) => logical`. Returns `true` if **at least one** element passes the check. Otherwise `false` is returned if no element passes the check.
 
 **return**: `logical`
 
@@ -120,6 +120,48 @@ Slices the array from `start`-index till the `end`-index and returns a new insta
 **return**: `lib.ecma.array`
 
 ## filter(callback)
-Checks every element with the `callback` function of the type `(obj) => logical` and returns a new instance of `lib.ecma.array` containing all elements which passes the `callback` check.
+Checks every element with the `callback` function of the type `(obj, id, array) => logical` and returns a new instance of `lib.ecma.array` containing all elements which passes the `callback` check.
 
 **return**: `lib.ecma.array`
+
+## exclude(callback)
+Checks every element with the `callback` function of the type `(obj, id, array) => logical` and returns a new instance of `lib.ecma.array` containing all elements of the original array except those which passes the `callback` check.
+
+**return**: `lib.ecma.array`
+
+## map(callback)
+Converts every element with the `callback` function of the type `(obj, id, array) => {...}` and returns a new instance of `lib.ecma.array` with the same amount and order of elements containing the mapped elements.
+
+**return**: `lib.ecma.array`
+
+## forEach(callback)
+Loops over the whole array and calls for each element the `callback` function of the type `(obj, id, array) => logical`.
+
+**return**: `lib.ecma.array`
+
+## forLoop(ids,callback)
+Loops over the `ids`-array and calls for each element the `callback` function of the type `(obj, id, array) => logical`. 
+
+**return**: `lib.ecma.array`
+
+## join(delimiter)
+Converts all elements to a string and joins them with a `delimiter`.
+
+**return**: `char`
+
+## reduce(reduce,*initialValue*)
+The `reduce()` method executes a `reducer` function (that you provide) on each member of the array resulting in a single output value.
+
+The `reducer` function takes two arguments:
+
+- Accumulator (acc)
+- Current Value (cur)
+
+`initialValue` is optional and is the value to use as the first argument to the first call of the callback. If no initial value is supplied, the first element in the array will be used.
+
+Calling reduce() on an empty array without an initial value is an error.
+
+The `reducer` function's returned value is assigned to the accumulator, whose value is remembered across each iteration throughout the array and ultimately becomes the final, single resulting value.
+
+## accumulate(callback)
+Like `map` but return a `native array` instead of a `cell`.
