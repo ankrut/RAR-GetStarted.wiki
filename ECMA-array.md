@@ -1,5 +1,5 @@
 # Introduction
-This package is inspired by the ECMAScript's/JavaScript's [Array object](https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array) as well as professional frameworks like [Lodash](https://lodash.com/) and [Underscore](https://underscorejs.org/). This little collection is by far not as complete as the professional solutions. Nevertheless, the most important are available and provide clear benefits compared to Matlab's primitive solutions like `arrayfun`.
+This package is inspired by the ECMAScript's/JavaScript's [Array object](https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array) as well as professional frameworks like [Lodash](https://lodash.com/) and [Underscore](https://underscorejs.org/). This little collection is by far not as complete as the professional solutions. Nevertheless, the most important methods are available and provide clear benefits compared to Matlab's primitive solutions like `arrayfun`.
 
 # Constructur
 A new `lib.ecma.array` instance can be created in three ways
