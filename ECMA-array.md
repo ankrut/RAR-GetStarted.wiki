@@ -164,4 +164,4 @@ Calling reduce() on an empty array without an initial value is an error.
 The `reducer` function's returned value is assigned to the accumulator, whose value is remembered across each iteration throughout the array and ultimately becomes the final, single resulting value.
 
 ## accumulate(callback)
-Like `map` but return a `native array` instead of a `cell`.
+Like `map` but returns a `native array` instead of a `cell`.
