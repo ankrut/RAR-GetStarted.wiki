@@ -139,7 +139,7 @@ Loops over the whole array and calls for each element the `callback` function of
 
 **return**: `lib.ecma.array`
 
-## forLoop(ids,callback)
+## forLoop(ids, callback)
 Loops over the `ids`-array and calls for each element the `callback` function of the type `(obj, id, array) => logical`. 
 
 **return**: `lib.ecma.array`
@@ -149,7 +149,7 @@ Converts all elements to a string and joins them with a `delimiter`.
 
 **return**: `char`
 
-## reduce(reduce,*initialValue*)
+## reduce(reducer, *initialValue*)
 The `reduce()` method executes a `reducer` function (that you provide) on each member of the array resulting in a single output value.
 
 The `reducer` function takes two arguments:
