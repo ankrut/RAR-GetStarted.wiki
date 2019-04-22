@@ -99,3 +99,27 @@ arr = lib.ecma.array('foobar', 'foo', 'a couple of words')
 arr.min(@numel) // return element with the least characters.
 // -> 'foo'
 ```
+
+## every(callback)
+Checks every element with the `callback` function of the type `(obj) => logical`. Returns `true` if **all** elements pass the check. Otherwise `false` is returned.
+
+**return**: `logical`
+
+## some(callback)
+Checks every element with the `callback` function of the type `(obj) => logical`. Returns `true` if **at least one** element passes the check. Otherwise `false` is returned if no element passes the check.
+
+**return**: `logical`
+
+## slice(*start*, *end*)
+Slices the array from `start`-index till the `end`-index and returns a new instance of `lib.ecma.array` which contains the sliced elements.
+
+* The optional parameter *end* (default: array length) tells where to stop slicing
+* The optional parameter *start* (default: 1) tells where to start.
+* If no arguments are passed a copy of the array is returned
+
+**return**: `lib.ecma.array`
+
+## filter(callback)
+Checks every element with the `callback` function of the type `(obj) => logical` and returns a new instance of `lib.ecma.array` containing all elements which passes the `callback` check.
+
+**return**: `lib.ecma.array`
