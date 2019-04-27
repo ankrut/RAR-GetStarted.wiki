@@ -13,11 +13,56 @@ lib.model.cRAR.profile('model', model);
 
 where `model` is a flat structure with the following properties
 
-* `m` is the DM particle mass (optional, but may be required is some post-processing)
-* `beta0` is the central temperature parameter
-* `theta0` is the central degeneracy parameter
-* `W0` is the central cutoff parameter
+* `m` (double) is the DM particle mass (**default** `[]`, a proper value may be required for post-processing)
+* `beta0` (double) is the central temperature parameter
+* `theta0` (double) is the central degeneracy parameter
+* `W0` (double) is the central cutoff parameter
 
+Those 4 parameters are the essential RAR model parameters.
+
+### metric potential
+Another physical parameter is `nu0`, the metric potential of the 00-component at the center. Although it is not necessary for the mass distribution solutions the actual value depends on the constraint. A common physically plausibal constraint is the Schwarzschild constraint where the metric potential matches the Scharzschild solution at a border radius, i.e. where the vacuum solution starts. This is the default case. Another interesting case is at the plateau (defined at the minimum in the mass derivative plot) which mimics a vacuum solution for a relatively wide range. Otherwise a *box* (or sphere) with given radius is sometimes imposed.
+
+* `nu0` (**default** `'Schwarzschild-surface'`) describes the central metric potential. The following input types as well as few shorthand keyowrds are available
+   * `double` sets a given value (may be not physical)
+   * `function_handle` of the type `(obj) => double`
+   * `'Schwarzschild-surface'`
+   * `'Schwarzschild-plateau'`
+   * `'box'`
+* `R` (double) is the size of a *box* (i.e radius of a sphere) in system specific units and is required if `nu0 = 'box'`
+
+### ODE solver
+Apart from the physical parameters there are a couple of numerical parameters necessary for the ODE solver. All of them are optional and their default values are sufficient for most cases. However, in some cases it may be necessary vary them. The available numerical parameters are
+
+* `odeSolver` (**default** `'logarithmic'`) is an *engine* for the ODE solver --- see below for details
+* `ics` (**default** `'auto'`) describes the initial conditions --- see below for details
+* `xmin` (**default** `'auto'`) is the starting radius (in specific system units)
+* `xmax` (**default** `1E20`) is the ending radius (in specific system units). The solver stops either when the radius reaches the surface radius or `xmax`.
+* `AbsTol` (**default** `1E-16`) is the absolute error
+* `RelTol` (**default** `1E-6`) is the relative error
+* `numPoints` (**default** `500`) is the number of points for the trapezodial integration
+* `tol` (**default** `1E-15`) is an accuracy parameter for `ics = 'auto'` and/or `xmin = 'auto'`
+
+The crucial numerical parameter is `odeSolver` which describes what engine for the ODE solver should be used. To avoid confusion what is meant with *engine* it is not related to which algorithm is used. Here `ode45` is always used. Instead here is meant primarly the choice of coupled system of variables implying also their scaling (e.g linear or logarithmic). Important is also the integration variable (i.e. radius) and its scaling. Since the radius covers a range over many orders of magnitude it is convenient to consider the logarithmic scale for the radius. This is usually true also for other variables. The list of available `odeSolver` keywords is
+
+* `odeSolver` (**default** `'logarithmic'`) 
+   * `'logarithmic'`: all variables are calculated in the logarithmic scale. Usually best accuracy, performance, and memory efficency.
+   * `'linear'`: all variables are calculated in the linear scale. Usually worst accuracy, performance, and memory efficency.
+   * `logR`: only the radius is calculated in the logarithmic scale
+   * `log-alpha`: (**experimental!!!**) instead of the difference `nu(r) - nu0` the relativistic chemical potential `alpha(r)` is calculated. This seems to be as good as `logarithmic` accuracy, performance, and memory efficency. Additionally it resolves with better accuary the surface region. Note that it may be necessary to decrease 'RelTol' in order to obtain the full solution. For to high values the ODE solver sometimes stops at the plateau.
+   * `log-alpha2`: (**experimental!!!**) Similar to `log-alpha` but requires the additional numerical parameter `odeEventOffset` which sets a threshold for `alpha(r)`. For `alpha(r) < odeEventOffset` the ODE solver stops. This may be slightly more stable or at least provides more control in contrast to `log-alpha` with in implicit `odeEventOffset = 0`
+* `odeEventOffset` (**default** `1E-12`) required for `odeSolver = 'log-alpha2'`
+
+The optional parameters `ics` and `xmin` have `'auto'` as their default values. What exactly is meant here and which alternatives are possible will be explained in next.
+
+### initial condition
+The ODE solver tries to compute the solution for a coupled system of `nu(r) - nu0` and `M(r)/r` where `nu(r)` is the metric potential, `M(r)` is the enclosed mass within the radius `r` and `nu0` is the central metric potential. To be precise `g00 = exp(nu(r))`. It turned out that it is very convenient to calculate those magnitudes. Note that the difference `nu(r) - nu0` is calculated, reflecting that `nu0` is not strictly necessary. Also it is numerically better to calculate the compactness `M(r)/r`. Note that `M(r)/r` is short form here and implies that mass and radius are in units of the specific unit system. Hence, intial conditions contain a lot of physics and should be chosen with care. Nevertheless, a few shorthands are available which represent common physical scenarios.
+
+* `ics` (**default** `'auto'`)
+  * `'auto'` calculates regular initial conditions depending on `tol`. Note that regular conditions are defined for `r=0` but numerically impossible to resolve due to *division by zero*. It is therefore convenient to choose `xmin` very small but greater then `0`. The values for the initial condition then are approximated by a homogeneous body which is an appropiate description of the central region. It is recommended to set `xmin = 'auto'` similar to `ics = 'auto'` to make life simpler. The only necessary parameter is then `tol` which should be not less then `eps`.
+   * `'xmin'` calculates regular initial conditions depending on the given value of 'xmin'
+   * `'bh` calculates the DM mass distribution in the presence of a central black hole (BH). In this case 'xmin' is set to 3 Schwarzschild radii, i.e. the ISCO radius for massive particles, and the initial condition is constraint at that radius such that  `nu(r) - nu0` and `M(r)/r` match with the solutions for a BH.
+* `MBH` is the mass of the central BH, required if `ics = 'bh'`
 
 # Properties
 
