@@ -61,9 +61,45 @@ The ODE solver tries to compute the solution for a coupled system of `nu(r) - nu
 * `ics` (**default** `'auto'`)
   * `'auto'` calculates regular initial conditions depending on `tol`. Note that regular conditions are defined for `r=0` but numerically impossible to resolve due to *division by zero*. It is therefore convenient to choose `xmin` very small but greater then `0`. The values for the initial condition then are approximated by a homogeneous body which is an appropiate description of the central region. It is recommended to set `xmin = 'auto'` similar to `ics = 'auto'` to make life simpler. The only necessary parameter is then `tol` which should be not less then `eps`.
    * `'xmin'` calculates regular initial conditions depending on the given value of 'xmin'
-   * `'bh` calculates the DM mass distribution in the presence of a central black hole (BH). In this case 'xmin' is set to 3 Schwarzschild radii, i.e. the ISCO radius for massive particles, and the initial condition is constraint at that radius such that  `nu(r) - nu0` and `M(r)/r` match with the solutions for a BH.
-* `MBH` is the mass of the central BH, required if `ics = 'bh'`
+   * `'bh` calculates the DM mass distribution in the presence of a central black hole (BH). In this case `xmin` is set to 3 Schwarzschild radii, i.e. the ISCO radius for massive particles, and the initial condition is constraint at that radius such that  `nu(r) - nu0` and `M(r)/r` match with the solutions for a BH.
+* `MBH` is the mass of the central BH, required for `ics = 'bh'`
 
 # Properties
 
+## data
+Contains the model parameter and computed variables. In summary these are 
+
+* `m` (**default** `[]` unless a value was set)
+* `beta0`
+* `theta0`
+* `W0`
+* `radius` is the radius (i.e. integration variable)
+* `mass` is the enclosed mass `M(r)` within a radius `r`
+* `potential` is the difference `nu(r) - nu0` where `nu(r)` is defined through `log g00 = 2 nu(r)` and `g00` is the 00-component of the metric potential
+
+Note that the 4 RAR parameters are sufficient to describe a mass distribution. The *solution* resembled by `radius`, `mass`and `potential` are the output of the ODE solver. All other information can be computed by the stored parameters and variables. Nevertheless, it is convenient to store further information (i.e. cache) which are often of interest and/or may require relatively a lot of computation time. These are
+
+* `nu0` is the central metric potential (depends on the given contraint)
+* `density` (cached) is the density `rho(r)`
+* `pressure` (cached) is the pressure `P(r)`
+
+There can be more data depending on model parameter.
+
+* `R` is the *box* (i.e. the radius of a sphere) if `nu0 = 'box'`
+* `MBH` is the mass of a central BH (in kg) if `ics = 'bh'`
+
+All variables (except potential) are stored in system specific units if not explicitely specified. A transformation into a common unit system like SI or typical astrophysical units can be done via the axes package (see below).
+
 # Methods
+
+# Packages
+
+## map
+
+## scale
+
+## axes
+
+## anchor
+
+## find
