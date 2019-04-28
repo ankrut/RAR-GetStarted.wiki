@@ -21,7 +21,7 @@ where `model` is a flat structure with the following properties
 Those 4 parameters are the essential RAR model parameters.
 
 ### metric potential
-Another physical parameter is `nu0`, the metric potential of the 00-component at the center. Although it is not necessary for the mass distribution solutions the actual value depends on the constraint. A common physically plausibal constraint is the Schwarzschild constraint where the metric potential matches the Scharzschild solution at a border radius, i.e. where the vacuum solution starts. This is the default case. Another interesting case is at the plateau (defined at the minimum in the mass derivative plot) which mimics a vacuum solution for a relatively wide range. Otherwise a *box* (or sphere) with given radius is sometimes imposed.
+Another physical parameter is `nu0`, the metric potential of the 00-component at the center. Although it is not necessary for the mass distribution solutions the actual value depends on the constraint. A common physically plausibal constraint is the Schwarzschild constraint at a border radius, i.e. where the vacuum solution starts. This is the default case. Another interesting case is at the plateau (defined at the minimum in the mass derivative plot) which mimics a vacuum solution for a relatively wide range. Otherwise a *box* (or sphere) with given radius is sometimes imposed.
 
 * `nu0` (**default** `'Schwarzschild-surface'`) describes the central metric potential. The following input types as well as few shorthand keyowrds are available
    * `double` sets a given value (may be not physical)
