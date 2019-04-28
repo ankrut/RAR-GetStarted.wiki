@@ -100,7 +100,7 @@ All variables (except potential) are stored in system specific units if not expl
 The `lib.model.cRAR` folder contains several packages for post-processing such as mappings, scalings, extracting information about particular points like *core*, *plateau*, *halo* and *surface*. Those tools can be used for constraining a solution and find the corresponding parameters.
 
 ## map
-This package provides several predefined mappings. All return values are in the specific unit system.
+This package provides several predefined mappings of the type `lib.profile.mapping`. All return values are in a specific unit system. The scale packages allow to transform from that specific unit system into more common one (see below). Also each mapping stores the corresponding label of the variable, accessible by the `label` property.
 
 * `radius` returns the radius `r`
 * `mass` returns the enclosed mass `M(r)` within the radius `r`
@@ -117,7 +117,7 @@ This package provides several predefined mappings. All return values are in the 
 * `dlnrhodlnr` returns the derivative of the density in the logarithmic scale. (read `d log(rho) / d log(r)`)
 * `pressure` returns the DM pressure
 * `celerity` returns the proper velocity of a test particle on a circular orbit at radius `r`
-* `velocity` returns the circular velocity `v(r)` in a local frame at radius `r
+* `velocity` returns the circular velocity `v(r)` in a local frame at radius `r`
 * `velocityDispersion` returns `sqrt(P(r)/rho(r))`
 * `effectiveVelocityDispersion` returns `sqrt(P(r) r³/M(r))`
 * `acceleration` returns the acceleration of a test particle on a circular orbit at radius `r`
@@ -144,9 +144,92 @@ It is also possible to map whole profiles. However, this feature is experimental
 MAP = lib.require(@lib.model.cRAR.map);
 profile = lib.model.cRAR.profile(...);
 r = MAP.radius.map('data', profile);
+
+MAP.radius.label
+// => 'r'
 ```
 
 ## scale
+The scale package provides a couple of sub-packages, each for a specific unit system as explained further in next.
+
+### raw
+This represents the specific unit system of the RAR model. Thus, mappings of the unit system don't actually rescale because the scaling factor is always `1`. But this sub-package provides the corresponding labels for the scaling factors. Available are
+
+* `radius`
+* `radiusInverse`
+* `mass`
+* `massDiff`
+* `velocity`
+* `acceleration`
+* `density`
+* `particleDensity`
+* `particleNumber`
+* `pressure`
+* `temperature`
+
+Note that some veriables are defined as *dimensionless* such as `potential`, `degeneracy` and `cutoff`.
+
+### astro
+* `radius`
+* `velocity`
+* `mass`
+* `massDiff`
+* `density`
+* `pressure`
+* `particleDensity`
+* `particleMass`
+* `potentialDiff`
+* `degeneracyDiff`
+* `temperatureDiff`
+
+### center
+This package provides the scaling factors necessary to rescale the variables relative to their *central* values if possible (i.e. not zero). Available mappings are
+
+* `density`
+* `pressure`
+* `degeneracy`
+
+### core
+This package provides the scaling factors necessary to rescale the variables relative to their *core* values. Available mappings are
+
+* `radius`
+* `density`
+* `pressure`
+* `mass`
+* `velocity`
+* `potential`
+* `compactness`
+
+### plateau
+This package provides the scaling factors necessary to rescale the variables relative to their *plateau* values (if present). Available mappings are
+
+* `radius`
+* `density`
+* `pressure`
+* `mass`
+* `velocity`
+* `potential`
+* `compactness`
+
+
+### halo
+This package provides the scaling factors necessary to rescale the variables relative to their *halo* values (if present). Available mappings are
+
+* `radius`
+* `density`
+* `pressure`
+* `mass`
+* `velocity`
+* `potential`
+* `compactness`
+
+
+### surface
+This package provides the scaling factors necessary to rescale the variables relative to their *surface* values (if present). Available mappings are
+
+* `radius`
+* `mass`
+* `velocity`
 
 ## axes
 
