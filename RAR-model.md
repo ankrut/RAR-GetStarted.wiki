@@ -85,14 +85,19 @@ Note that the 4 RAR parameters are sufficient to describe a mass distribution. T
 
 There can be more data depending on model parameter.
 
-* `R` is the *box* (i.e. the radius of a sphere) if `nu0 = 'box'`
+* `R` is the size of a *box* (i.e. the radius of a sphere) if `nu0 = 'box'`
 * `MBH` is the mass of a central BH (in kg) if `ics = 'bh'`
 
 All variables (except potential) are stored in system specific units if not explicitely specified. A transformation into a common unit system like SI or typical astrophysical units can be done via the axes package (see below).
 
 # Methods
+`lib.model.cRAR.profile` is an extension of `lib.profile.container` and therefore has the same methods: `get`, `set`, `copy`, `save` and `load`.
+
+## calc
+`calc` is the only specific method of `lib.model.cRAR.profile`. It is called in the `constructor` if `model` is provided. For details see above.
 
 # Packages
+The `lib.model.cRAR` folder contains several packages for post-processing such as mappings, scalings, extracting information about particular points like *core*, *plateau*, *halo* and *surface*. Those tools can be used for constraining a solution and find the corresponding parameters.
 
 ## map
 
