@@ -100,6 +100,51 @@ All variables (except potential) are stored in system specific units if not expl
 The `lib.model.cRAR` folder contains several packages for post-processing such as mappings, scalings, extracting information about particular points like *core*, *plateau*, *halo* and *surface*. Those tools can be used for constraining a solution and find the corresponding parameters.
 
 ## map
+This package provides several predefined mappings. All return values are in the specific unit system.
+
+* `radius` returns the radius `r`
+* `mass` returns the enclosed mass `M(r)` within the radius `r`
+* `massDiff` returns the derivative of the mass `dM/dr`
+* `potential` returns the difference `nu(r) - nu0`
+* `potentialDiff` returns the derivative of `nu(r)`, i.e. `dnu/dr`
+* `dnudlnr` returns the derivative of `nu(r)` with respect to the logarithm of the radius. (read `d nu(r) / d log(r)`)
+* `compactness` returns `M(r)/r`
+* `g00` returns the 00-component of the metric, i.e. `g00 = exp(2 nu(r))`
+* `g11` returns the 11-component of the metric, i.e. `g11 = 1/sqrt(1 - M(r)/r)`
+* `particleDensity` returns the particle density `n(r)`
+* `particleNumber` returns the particle number `N(r)`
+* `density` returns the DM density
+* `dlnrhodlnr` returns the derivative of the density in the logarithmic scale. (read `d log(rho) / d log(r)`)
+* `pressure` returns the DM pressure
+* `celerity` returns the proper velocity of a test particle on a circular orbit at radius `r`
+* `velocity` returns the circular velocity `v(r)` in a local frame at radius `r
+* `velocityDispersion` returns `sqrt(P(r)/rho(r))`
+* `effectiveVelocityDispersion` returns `sqrt(P(r) r³/M(r))`
+* `acceleration` returns the acceleration of a test particle on a circular orbit at radius `r`
+* `temperature` returns the temperature `T(r)`, i.e. `beta(r)`
+* `temperatureDiff` returns the derivative of `beta(r)`, i.e. `dbeta/dr`
+* `chemicalPotential` returns the chemical potential with rest-mass `alpha(r)`
+* `degeneracy` returns the degeneracy variable `theta(r)`
+* `degeneracyDiff` returns the derivative of `theta(r)`, i.e. `dtheta/dr`
+* `cutoff` returns the cutoff variable `W(r)`
+* `cutoffDiff` returns the derivative of `W(r)`, i.e. `dW/dr`
+* `escapeEnergy` returns the escape energy necessary for a test particle at radius `r`
+
+For better performance it is convenient map the cached values of `density` and `pressure`.
+
+* `cache.density` returns the cached density `rho(r)`
+* `cache.pressure` returns the cached pressure `P(r)`
+
+It is also possible to map whole profiles. However, this feature is experimental. Currently only `lib.model.Schwarzschild` is provided.
+
+* `schwarzschild` returns a `lib.model.Schwarzschild` profile for the central BH if `ics = 'bh'` has been set for the DM profile
+
+### example
+``` matlab
+MAP = lib.require(@lib.model.cRAR.map);
+profile = lib.model.cRAR.profile(...);
+r = MAP.radius.map('data', profile);
+```
 
 ## scale
 
@@ -108,3 +153,4 @@ The `lib.model.cRAR` folder contains several packages for post-processing such a
 ## anchor
 
 ## find
+This package uses the `lib.fitting` package.
