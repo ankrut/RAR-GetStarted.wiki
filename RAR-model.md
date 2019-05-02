@@ -276,7 +276,7 @@ The raw axes actually do not rescale (scalefactor is unity) but they contain the
 * `velocity`
 
 ## anchor
-In the *anchor* package are particular *points* of interest defined, such as center, core, plateau, halo and surface. Each of those depends on the curve as a basis. The mostly used basis is the rotation curve (radius vs. velocity). The core is then defined at the maximum just before the plateau which is defined at the lowest minimum (usually the first minimum). The halo is then defined at the first maximum after the plateau. Other interesting and usefull bases are the mass curve (radius vs. mass), degeneracy curve (radius vs. degeneracy), compactness (radius vs. compactness) and potential (radius vs. nu). Each core, plateau and halo defined on one of those curves has a corresding prefix. Supported *achors* are
+In the *anchor* package are particular *points* of interest defined, such as center, core, plateau, halo and surface. Each of those depends on the curve as a basis. The mostly used basis is the rotation curve (radius vs. velocity). The core is then defined at the maximum just before the plateau which is defined at the lowest minimum (usually the first minimum). The halo is then defined at the first maximum after the plateau. Other interesting and usefull bases are the mass curve (radius vs. mass), degeneracy curve (radius vs. degeneracy), compactness (radius vs. compactness) and potential (radius vs. nu). Each core, plateau and halo defined on the basis of one of those curves has a corresponding prefix. Supported *anchors* are
 
 * `compactness_core`
 * `compactness_halo`
