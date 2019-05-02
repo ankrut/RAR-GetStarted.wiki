@@ -102,40 +102,40 @@ The `lib.model.cRAR` folder contains several packages for post-processing such a
 ## map
 This package provides several predefined mappings of the type `lib.profile.mapping`. All return values are in a specific unit system. The scale packages allow to transform from that specific unit system into more common one (see below). Also each mapping stores the corresponding label of the variable, accessible by the `label` property.
 
-* `radius` returns the radius `r`
-* `mass` returns the enclosed mass `M(r)` within the radius `r`
-* `massDiff` returns the derivative of the mass `dM/dr`
-* `potential` returns the difference `nu(r) - nu0`
-* `potentialDiff` returns the derivative of `nu(r)`, i.e. `dnu/dr`
-* `dnudlnr` returns the derivative of `nu(r)` with respect to the logarithm of the radius. (read `d nu(r) / d log(r)`)
-* `compactness` returns `M(r)/r`
-* `g00` returns the 00-component of the metric, i.e. `g00 = exp(2 nu(r))`
-* `g11` returns the 11-component of the metric, i.e. `g11 = 1/sqrt(1 - M(r)/r)`
-* `particleDensity` returns the particle density `n(r)`
-* `particleNumber` returns the particle number `N(r)`
-* `density` returns the DM density
-* `dlnrhodlnr` returns the derivative of the density in the logarithmic scale. (read `d log(rho) / d log(r)`)
-* `pressure` returns the DM pressure
-* `celerity` returns the proper velocity of a test particle on a circular orbit at radius `r`
-* `velocity` returns the circular velocity `v(r)` in a local frame at radius `r`
-* `velocityDispersion` returns `sqrt(P(r)/rho(r))`
-* `effectiveVelocityDispersion` returns `sqrt(P(r) r³/M(r))`
 * `acceleration` returns the acceleration of a test particle on a circular orbit at radius `r`
-* `temperature` returns the temperature `T(r)`, i.e. `beta(r)`
-* `temperatureDiff` returns the derivative of `beta(r)`, i.e. `dbeta/dr`
+* `celerity` returns the proper velocity of a test particle on a circular orbit at radius `r`
 * `chemicalPotential` returns the chemical potential with rest-mass `alpha(r)`
-* `degeneracy` returns the degeneracy variable `theta(r)`
-* `degeneracyDiff` returns the derivative of `theta(r)`, i.e. `dtheta/dr`
+* `compactness` returns `M(r)/r`
 * `cutoff` returns the cutoff variable `W(r)`
 * `cutoffDiff` returns the derivative of `W(r)`, i.e. `dW/dr`
+* `degeneracy` returns the degeneracy variable `theta(r)`
+* `degeneracyDiff` returns the derivative of `theta(r)`, i.e. `dtheta/dr`
+* `density` returns the DM density
+* `dlnrhodlnr` returns the derivative of the density in the logarithmic scale. (read `d log(rho) / d log(r)`)
+* `dnudlnr` returns the derivative of `nu(r)` with respect to the logarithm of the radius. (read `d nu(r) / d log(r)`)
+* `effectiveVelocityDispersion` returns `sqrt(P(r) r³/M(r))`
 * `escapeEnergy` returns the escape energy necessary for a test particle at radius `r`
+* `g00` returns the 00-component of the metric, i.e. `g00 = exp(2 nu(r))`
+* `g11` returns the 11-component of the metric, i.e. `g11 = 1/sqrt(1 - M(r)/r)`
+* `mass` returns the enclosed mass `M(r)` within the radius `r`
+* `massDiff` returns the derivative of the mass `dM/dr`
+* `particleDensity` returns the particle density `n(r)`
+* `particleNumber` returns the particle number `N(r)`
+* `potential` returns the difference `nu(r) - nu0`
+* `potentialDiff` returns the derivative of `nu(r)`, i.e. `dnu/dr`
+* `pressure` returns the DM pressure
+* `radius` returns the radius `r`
+* `temperature` returns the temperature `T(r)`, i.e. `beta(r)`
+* `temperatureDiff` returns the derivative of `beta(r)`, i.e. `dbeta/dr`
+* `velocity` returns the circular velocity `v(r)` in a local frame at radius `r`
+* `velocityDispersion` returns `sqrt(P(r)/rho(r))`
 
 For better performance it is convenient map the cached values of `density` and `pressure`.
 
 * `cache.density` returns the cached density `rho(r)`
 * `cache.pressure` returns the cached pressure `P(r)`
 
-It is also possible to map whole profiles. However, this feature is experimental. Currently only `lib.model.Schwarzschild` is provided.
+It is also possible to map whole profiles. However, this feature is **experimental**! Currently only `lib.model.Schwarzschild` is provided.
 
 * `schwarzschild` returns a `lib.model.Schwarzschild` profile for the central BH if `ics = 'bh'` has been set for the DM profile
 
@@ -155,85 +155,151 @@ The scale package provides a couple of sub-packages, each for a specific unit sy
 ### raw
 This represents the specific unit system of the RAR model. Thus, mappings of the unit system don't actually rescale because the scaling factor is always `1`. But this sub-package provides the corresponding labels for the scaling factors. Available are
 
-* `radius`
-* `radiusInverse`
-* `mass`
-* `massDiff`
-* `velocity`
 * `acceleration`
 * `density`
+* `mass`
+* `massDiff`
 * `particleDensity`
 * `particleNumber`
 * `pressure`
+* `radius`
+* `radiusInverse`
 * `temperature`
+* `velocity`
 
 Note that some veriables are defined as *dimensionless* such as `potential`, `degeneracy` and `cutoff`.
 
 ### astro
-* `radius`
-* `velocity`
+* `degeneracyDiff`
+* `density`
 * `mass`
 * `massDiff`
-* `density`
-* `pressure`
 * `particleDensity`
 * `particleMass`
 * `potentialDiff`
-* `degeneracyDiff`
+* `pressure`
+* `radius`
 * `temperatureDiff`
+* `velocity`
 
 ### center
 This package provides the scaling factors necessary to rescale the variables relative to their *central* values if possible (i.e. not zero). Available mappings are
 
-* `density`
-* `pressure`
 * `degeneracy`
-
-### core
-This package provides the scaling factors necessary to rescale the variables relative to their *core* values. Available mappings are
-
-* `radius`
 * `density`
 * `pressure`
-* `mass`
-* `velocity`
-* `potential`
+
+### core, plateau, halo
+These packages provide the scaling factors necessary to rescale the variables relative to their *core*, *plateau* and *halo* values. Available mappings are
+
 * `compactness`
-
-### plateau
-This package provides the scaling factors necessary to rescale the variables relative to their *plateau* values (if present). Available mappings are
-
-* `radius`
 * `density`
-* `pressure`
 * `mass`
-* `velocity`
 * `potential`
-* `compactness`
-
-
-### halo
-This package provides the scaling factors necessary to rescale the variables relative to their *halo* values (if present). Available mappings are
-
+* `pressure`
 * `radius`
-* `density`
-* `pressure`
-* `mass`
 * `velocity`
-* `potential`
-* `compactness`
+
+**note**: depending on the model paremeter it is possible that there is no clear defined *halo* and *plateau*.
 
 
 ### surface
-This package provides the scaling factors necessary to rescale the variables relative to their *surface* values (if present). Available mappings are
+This package provides the scaling factors necessary to rescale the variables relative to their *surface* values. Available mappings are
 
-* `radius`
 * `mass`
+* `radius`
 * `velocity`
 
+**note**: the *surface* here is defined at the last point in the data set (e.g. at the largest given radius). This is not necessary in agreement of the definition of the surface where the density drops to zero. This can happen if a too low value for `xmax` has been set.
+
 ## axes
+The axes package is probably the most important package for the productive case. It is mainly a combination of the *map* and *scale* packages. If you want the result in SI unit use the *axes.SI* package, for astro-physical units use *astro.astro* package, for system specific units use *astro.raw package, etc. Every mapping has also a label, consisting of the variable symbol (e.g. `r`) and the scaling factor if evailable (e.g. 'pc'), which can be used e.g for plot labels.
+
+### raw
+The raw axes actually do not rescale (scalefactor is unity) but they contain the label. Supported axes are (so far):
+
+* `compactness`
+* `cutoff`
+* `degeneracy`
+* `degeneracyDiff`
+* `density`
+* `mass`
+* `massDiff`
+* `potential`
+* `pressure`
+* `radius`
+* `velocity`
+* `velocityDispersion`
+
+### SI
+* `acceleration`
+* `compactness`
+* `cutoff`
+* `degeneracy`
+* `degeneracyDiff`
+* `density`
+* `mass`
+* `massDiff`
+* `particleNumber`
+* `potential`
+* `pressure`
+* `radius`
+* `velocity`
+* `velocityDispersion`
+
+### astro
+* `degeneracyDiff`
+* `density`
+* `mass`
+* `massDiff`
+* `pressure`
+* `radius`
+* `velocity`
+* `velocityRMS`
+
+### center
+* `degeneracy`
+* `density`
+* `pressure`
+
+### core, plateau, halo
+* `compactness`
+* `degeneracy`
+* `density`
+* `mass`
+* `potential`
+* `pressure`
+* `radius`
+* `velocity`
+
+### natural
+* `velocity`
 
 ## anchor
+In the *anchor* package are particular *points* of interest defined, such as center, core, plateau, halo and surface. Each of those depends on the curve as a basis. The mostly used basis is the rotation curve (radius vs. velocity). The core is then defined at the maximum just before the plateau which is defined at the lowest minimum (usually the first minimum). The halo is then defined at the first maximum after the plateau. Other interesting and usefull bases are the mass curve (radius vs. mass), degeneracy curve (radius vs. degeneracy), compactness (radius vs. compactness) and potential (radius vs. nu). Each core, plateau and halo defined on one of those curves has a corresding prefix. Supported *achors* are
+
+* `compactness_core`
+* `compactness_halo`
+* `compactness_plateau`
+* `degeneracy_core`
+* `degeneracy_halo`
+* `degeneracy_plateau`
+* `mass_core`
+* `mass_halo`
+* `mass_plateau`
+* `potential_core`
+* `potential_halo`
+* `potential_plateau`
+* `velocity_core`
+* `velocity_halo`
+* `velocity_plateau`
+
+Additionally there is support for
+
+* `center`
+* `surface`
+
+**note**: the *surface-anchor* is defined at the last point in the data set (e.g. at the largest given radius). This is not necessary in agreement of the definition of the surface where the density drops to zero. This can happen if a too low value for `xmax` has been set.
 
 ## find
 This package uses the `lib.fitting` package.
